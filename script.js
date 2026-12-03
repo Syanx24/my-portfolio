@@ -44,7 +44,7 @@ const content = {
 
     <div class="stats-row">
       <div class="stat-item">
-        <span class="stat-num">4</span>
+        <span class="stat-num">5</span>
         <span class="stat-label">Projects shipped</span>
       </div>
 <a href="https://lnkd.in/p/dF2fUXix" target="_blank" rel="noopener" class="stat-item" style="text-decoration:none; display:block;">
@@ -98,15 +98,15 @@ const content = {
     
       <div class="skill-card">
         <h3>Technical</h3>
-        <div class="chip-row"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">C</span><span class="chip">Java</span><span class="chip">SQL</span><span class="chip">MongoDB</span></div>
+        <div class="chip-row"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">TypeScript</span><span class="chip">C</span><span class="chip">Java</span><span class="chip">SQL</span><span class="chip">PostgreSQL</span><span class="chip">MongoDB</span><span class="chip">Redis</span></div>
       </div>
       <div class="skill-card">
         <h3>Libraries &amp; Frameworks</h3>
-        <div class="chip-row"><span class="chip">React.js</span><span class="chip">Node.js</span><span class="chip">Express.js</span><span class="chip">Tailwind CSS</span></div>
+        <div class="chip-row"><span class="chip">React.js</span><span class="chip">Next.js</span><span class="chip">Node.js</span><span class="chip">Express.js</span><span class="chip">Tailwind CSS</span><span class="chip">Drizzle</span><span class="chip">BullMQ</span><span class="chip">Socket.IO</span></div>
       </div>
       <div class="skill-card">
         <h3>Tools</h3>
-        <div class="chip-row"><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">Chrome DevTools</span><span class="chip">AWS</span></div>
+        <div class="chip-row"><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">Chrome DevTools</span><span class="chip">AWS</span><span class="chip">Clerk</span></div>
       </div>
       <div class="skill-card">
         <h3>Core CS</h3>
@@ -126,6 +126,11 @@ const content = {
   `,
   projects: `
     <h2>Projects</h2>
+    <div class="project-card">
+      <div class="project-title">Job Board <span style="font-weight:400; color:var(--ink-soft); font-size:13px;">— Dec 2026 · Full-stack Next.js · Solo project</span></div>
+      <div class="project-desc">AI-powered job application tracker that reads your Gmail, classifies recruiter emails with an LLM, and keeps a drag-and-drop kanban board updated automatically. Features confidence-based review, idempotent background sync with a Redis and BullMQ worker and delete-my-data privacy flow. Built with Next.js, TypeScript, Postgres, Drizzle, Clerk, and the Gemini API.</div>
+      <a class="project-link" href="https://job-board-gamma-nine.vercel.app/" target="_blank" rel="noopener noreferrer">Live Demo →</a> <span style="color:var(--ink-soft); font-size:13px; margin:0 4px;">·</span> <a class="project-link" href="https://github.com/Syanx24/Job-Board" target="_blank" rel="noopener noreferrer">GitHub Link →</a>
+    </div>
     <div class="project-card">
       <div class="project-title">WordShift <span style="font-weight:400; color:var(--ink-soft); font-size:13px;">— Nov 2026 · Full-stack MERN · Solo project</span></div>
       <div class="project-desc">Real-time multiplayer word game where two players compete to transform one four-letter word into another, changing one letter per turn. Built with React, Node.js, Express, MongoDB, and Socket.IO, featuring shareable room links, turn-based gameplay, word validation, and a responsive Tailwind CSS interface.</div>

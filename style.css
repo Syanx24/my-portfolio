@@ -120,60 +120,99 @@ a {
 
 .socials {
   display: flex;
-  gap: 10px;
+  flex-wrap: wrap;
+  gap: 12px;
   margin-top: 24px;
 }
 
 .socials a {
-  width: 42px;
-  height: 42px;
+  position: relative;
+  width: 48px;
+  height: 48px;
   border-radius: 12px;
   border: 1px solid var(--border);
   background: var(--card);
+  color: var(--ink);
   display: flex;
   align-items: center;
   justify-content: center;
   text-decoration: none;
   box-shadow: var(--shadow);
-  transition: transform .25s ease, background .25s ease;
+  transition: transform 150ms ease, box-shadow 150ms ease, background-color 150ms ease, color 150ms ease, border-color 150ms ease;
 }
 
 .socials a:hover {
-  transform: translateY(-3px);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px -12px rgba(46,43,38,0.28);
   background: var(--accent-soft);
 }
 
+[data-theme="dark"] .socials a:hover {
+  box-shadow: 0 14px 28px -10px rgba(0,0,0,0.68);
+}
+
+.socials a:focus-visible {
+  outline: 2px solid var(--blue-deep);
+  outline-offset: 3px;
+}
+
 .socials svg {
-  width: 18px;
-  height: 18px;
-  stroke: var(--ink);
+  width: 24px;
+  height: 24px;
+  stroke: currentColor;
   fill: none;
+  flex-shrink: 0;
 }
-.cv-download {
-  position: relative;
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
-  border: 1px solid var(--border);
+
+.socials a.social-github:hover,
+.socials a.social-github:focus-visible {
+  color: #111111;
+}
+
+[data-theme="dark"] .socials a.social-github:hover,
+[data-theme="dark"] .socials a.social-github:focus-visible {
+  color: #FFFFFF;
+}
+
+.socials a.social-linkedin:hover,
+.socials a.social-linkedin:focus-visible {
+  color: #0A66C2;
+}
+
+[data-theme="dark"] .socials a.social-linkedin:hover,
+[data-theme="dark"] .socials a.social-linkedin:focus-visible {
+  color: #58A6FF;
+}
+
+.socials a.social-email:hover,
+.socials a.social-email:focus-visible {
+  color: #A66A00;
+}
+
+[data-theme="dark"] .socials a.social-email:hover,
+[data-theme="dark"] .socials a.social-email:focus-visible {
+  color: var(--accent);
+}
+
+.socials a.cv-download {
   background: var(--accent);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-decoration: none;
-  box-shadow: var(--shadow);
-  transition: transform .25s ease, background .25s ease;
+  border-color: transparent;
+  color: #2E2408;
 }
 
-.cv-download svg {
-  width: 18px;
-  height: 18px;
-  stroke: #2E2408;
-  fill: none;
-}
-
-.cv-download:hover {
-  transform: translateY(-3px);
+.socials a.cv-download:hover,
+.socials a.cv-download:focus-visible {
   background: #E8B23A;
+  color: #1A1404;
+}
+
+[data-theme="dark"] .socials a.cv-download {
+  border-color: transparent;
+  box-shadow: 0 8px 20px -6px rgba(0,0,0,0.7);
+}
+
+[data-theme="dark"] .socials a.cv-download:hover {
+  box-shadow: 0 14px 28px -10px rgba(0,0,0,0.75);
 }
 
 .cv-tooltip {
@@ -190,7 +229,8 @@ a {
   border-radius: 8px;
   opacity: 0;
   pointer-events: none;
-  transition: opacity .2s ease, transform .2s ease;
+  z-index: 10;
+  transition: opacity 150ms ease, transform 150ms ease;
 }
 
 .cv-tooltip::after {
@@ -203,29 +243,24 @@ a {
   border-top-color: var(--ink);
 }
 
-.cv-download:hover .cv-tooltip {
+.socials a:hover .cv-tooltip,
+.socials a:focus-visible .cv-tooltip {
   opacity: 1;
   transform: translateX(-50%) translateY(0);
 }
-[data-theme="dark"] .cv-download {
-  border-color: transparent;
-  box-shadow: 0 8px 20px -6px rgba(0,0,0,0.7);
-}
 
-[data-theme="dark"] .cv-download svg {
-  stroke: #2E2408;
-}
-.socials .cv-download {
-  background: var(--accent) !important;
-  border-color: transparent !important;
-}
-
-.socials .cv-download svg {
-  stroke: #2E2408 !important;
-}
-
-.socials .cv-download:hover {
-  background: #E8B23A !important;
+@media (prefers-reduced-motion: reduce) {
+  .socials a,
+  .cv-tooltip {
+    transition: none;
+  }
+  .socials a:hover {
+    transform: none;
+  }
+  .socials a:hover .cv-tooltip,
+  .socials a:focus-visible .cv-tooltip {
+    transform: translateX(-50%) translateY(0);
+  }
 }
 
 /* ---------- Avatar blob ---------- */
@@ -604,6 +639,14 @@ footer {
   }
   .socials {
     justify-content: center;
+  }
+  .socials a {
+    width: 44px;
+    height: 44px;
+  }
+  .socials svg {
+    width: 22px;
+    height: 22px;
   }
   .blob-holder {
     width: 140px;
